@@ -43,7 +43,7 @@ Each apple can be upgraded into its **Empowered** version at the crafting table.
 ## Installation
 
 1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.1.2
-2. Download the JAR from the [Releases](https://github.com/Draitz/MagicApple-NeoForge/releases) page <!-- TODO: create a release -->
+2. Build the JAR yourself (see [Build from source](#build-from-source))
 3. Put it in your `mods` folder
 
 ## Build from source
