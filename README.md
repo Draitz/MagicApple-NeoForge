@@ -1,56 +1,67 @@
-# Magic Apple - NeoForge Mod (Minecraft 1.20.1 / NeoForge 26.1.2)
+# 🍏 Magic Apple
 
-Magic Apple is a Minecraft mod built using NeoForge.  
-This repository contains a clean, minimal project setup with no example items, blocks, configs or template code.  
-The goal is to provide a solid foundation for developing custom features such as magical apples, effects and future gameplay mechanics.
+**A NeoForge mod for Minecraft 26.1.2 that adds 20 magical apples. Each apple has its own effects, a crafting recipe and a rare drop from leaves.**
 
----
+![Build](https://github.com/Draitz/MagicApple-NeoForge/actions/workflows/build.yml/badge.svg)
 
-## Features (current)
-- Clean minimal NeoForge mod setup
-- Ready for custom items, blocks, effects and systems
+<img src="docs/apples.png" alt="The 10 magic apples" width="100%">
 
----
+## Features
 
-## Development Setup
+- **10 magical apples**, all edible even at full hunger, each with its own theme
+- **10 empowered variants** (Epic rarity) with longer and stronger effects
+- **Custom flight effect**: the Ascension Apple lets you fly for 3 minutes, with its own status icon and Slow Falling for a safe landing
+- **Chaos Apple**: rolls 1 to 5 random positive or negative effects; the empowered version can roll level II
+- **Loot modifiers**: normal apples drop rarely (0.1 %) from the leaves of five tree types
+- **Shaped crafting recipes** for all 20 apples, plus a custom creative tab
 
-### Requirements
-- Java 17+
-- IntelliJ IDEA (recommended)
-- NeoForge MDK (26.1.2)
-- Gradle (wrapper included)
+| Apple | Effects | Found in |
+|---|---|---|
+| Ascension | Flight (3 min), Slow Falling, Regeneration | Oak leaves |
+| Speed | Speed III | Oak leaves |
+| Nightseer | Night Vision (3 min) | Dark oak leaves |
+| Chaos | 1–5 random effects | Dark oak leaves |
+| Berserker | Strength II, Resistance, Absorption | Spruce leaves |
+| Phantom | Invisibility | Spruce leaves |
+| Tide | Water Breathing, Conduit Power | Birch leaves |
+| Mining | Haste II, Luck | Birch leaves |
+| Blaze | Fire Resistance (2 min) | Jungle leaves |
+| Omen | Bad Omen | Jungle leaves |
 
-### Getting Started
-1. Clone this repository:
-- https://github.com/Draitz/MagicApple-NeoForge.git
-2. Open the project in IntelliJ IDEA.
-3. Let Gradle finish syncing.
-4. Run the mod using:
-- `runClient`
-- `runServer` (optional)
+Each apple can be upgraded into its **Empowered** version at the crafting table.
 
----
+<!-- TODO (optional): in-game GIF, e.g. flying with the Ascension Apple -->
 
-## Building the Mod
-To build a distributable JAR:
-./gradlew build
+## Under the hood
 
-The output will be located in:
-build/libs/
+- Item registration via NeoForge `DeferredRegister`, one reusable `MagicAppleItem` class configured per apple
+- Flight is tracked per player (UUID → expiry tick) and removed server-side by a tick event
+- Custom `MobEffect` for the flight indicator
+- Global loot modifier (`AddItemModifier`) with data-driven JSON conditions
+- GitHub Actions builds the mod on every push
 
----
+## Installation
+
+1. Install [NeoForge](https://neoforged.net/) for Minecraft 26.1.2
+2. Download the JAR from the [Releases](https://github.com/Draitz/MagicApple-NeoForge/releases) page <!-- TODO: create a release -->
+3. Put it in your `mods` folder
+
+## Build from source
+
+Requires Java 25.
+
+```bash
+git clone https://github.com/Draitz/MagicApple-NeoForge.git
+cd MagicApple-NeoForge
+./gradlew build        # JAR in build/libs/
+./gradlew runClient    # start a test client
+```
+
+## Roadmap
+
+- [ ] Fabric port
+- [ ] Release on Modrinth / CurseForge
 
 ## License
-This project is licensed under the **MIT License**.  
-You are free to use, modify and distribute the code as long as the license text remains included.
 
----
-
-## Author
-**Draitz**
-
----
-
-## Links
-- NeoForge Documentation: https://docs.neoforged.net/
-- NeoForge Discord: https://discord.neoforged.net/
+MIT, see [LICENSE](LICENSE).
